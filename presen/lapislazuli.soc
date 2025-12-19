@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ooo:color-table xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ooo="http://openoffice.org/2004/office">
+
+  <draw:color draw:name="C1" draw:color="#1F4888"/>
+  <draw:color draw:name="C1-2" draw:color="#8D9EB9"/>
+  <draw:color draw:name="C1-1" draw:color="#436395"/>
+  <draw:color draw:name="C1+1" draw:color="#0C326E"/>
+  <draw:color draw:name="C1+2" draw:color="#042353"/>
+
+  <draw:color draw:name="d1" draw:color="#ffffff"/>
+
+  <draw:color draw:name="C2" draw:color="#48208C"/>
+  <draw:color draw:name="C2-2" draw:color="#A190BD"/>
+  <draw:color draw:name="C2-1" draw:color="#64459A"/>
+  <draw:color draw:name="C2+1" draw:color="#310C71"/>
+  <draw:color draw:name="C2+2" draw:color="#220455"/>
+
+  <draw:color draw:name="d2" draw:color="#ffffff"/>
+
+  <draw:color draw:name="C3" draw:color="#16934C"/>
+  <draw:color draw:name="C3-2" draw:color="#90C4A7"/>
+  <draw:color draw:name="C3-1" draw:color="#3FA16A"/>
+  <draw:color draw:name="C3+1" draw:color="#027735"/>
+  <draw:color draw:name="C3+2" draw:color="#005927"/>
+
+  <draw:color draw:name="d3" draw:color="#ffffff"/>
+
+  <draw:color draw:name="C4" draw:color="#CE8E1F"/>
+  <draw:color draw:name="C4-2" draw:color="#FFE7BC"/>
+  <draw:color draw:name="C4-1" draw:color="#E2B058"/>
+  <draw:color draw:name="C4+1" draw:color="#A66B02"/>
+  <draw:color draw:name="C4+2" draw:color="#7D5000"/>
+
+  <draw:color draw:name="d4" draw:color="#ffffff"/>
+
+  <draw:color draw:name="White" draw:color="#FFFFFF"/>
+  <draw:color draw:name="Gray1" draw:color="#E3E3E3"/>
+  <draw:color draw:name="Gray2" draw:color="#C6C6C6"/>
+  <draw:color draw:name="Gray3" draw:color="#AAAAAA"/>
+  <draw:color draw:name="Gray4" draw:color="#8E8E8E"/>
+  <draw:color draw:name="Gray5" draw:color="#717171"/>
+  <draw:color draw:name="Gray6" draw:color="#555555"/>
+  <draw:color draw:name="Gray7" draw:color="#393939"/>
+  <draw:color draw:name="Gray8" draw:color="#1C1C1C"/>
+  <draw:color draw:name="Black" draw:color="#000000"/>
+
+</ooo:color-table>

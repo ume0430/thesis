@@ -1,0 +1,203 @@
+\RequirePackage[l2tabu, orthodox]{nag}
+
+\documentclass[dvipdfmx,11pt,t]{beamer}
+\usepackage{minijs}
+\usepackage{pxjahyper}
+\usepackage[overlay]{textpos}
+\usepackage{tikz}
+
+%\setbeameroption{hide notes}
+%\setbeameroption{show only notes}
+\setbeameroption{show notes on second screen=right}
+
+\makeatletter 
+\def\beamer@framenotesbegin{% at beginning of slide
+     \usebeamercolor[fg]{normal text}
+      \gdef\beamer@noteitems{}% 
+      \gdef\beamer@notes{}% 
+}
+\makeatother
+
+\usetheme{default}
+
+\setbeamertemplate{note page}{\insertnote}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{%
+    \usebeamerfont{frametitle}\insertframetitle\strut%
+    \vskip-.15\baselineskip%
+    \leaders\vrule width \textwidth\vskip.4pt%
+    \vskip0pt%
+    \nointerlineskip
+}
+
+\setbeamertemplate{footline}{\hfill\insertframenumber\kern2em\vskip4pt}
+
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{itemize subitem}[square]
+\setbeamertemplate{itemize subsubitem}[circle]
+
+\setlength\leftmargini{1.3em}
+\setlength\leftmarginii{1em}
+\setlength\leftmarginiii{1em}
+
+\setbeamersize{text margin left=1em, text margin right=1em}
+
+\usefonttheme{serif}
+\setbeamerfont{frametitle}{family=\sffamily}
+\setbeamerfont{description item}{family=\sffamily}
+
+% #1c305c 留紺 tomekon
+\definecolor{myColorI}{cmyk}{0.97,0.92,0.47,0.16}
+\definecolor{myColorII}{cmyk}{0.60,0.96,0.71,0.40}
+\definecolor{myColorIII}{cmyk}{0.63,0.68,1.00,0.33}
+\definecolor{myColorIV}{cmyk}{0.87,0.54,0.79,0.20}
+
+\setbeamercolor{structure}{fg=myColorI}
+
+\begin{document}
+
+\begin{frame}
+\begin{center}
+  \vfill
+  \textsf{\LARGE 題目}
+  \vfill\vfill
+  {\Large Y000000 氏名}
+\end{center}
+
+\note{Thank the audience for being awake.}
+\end{frame}
+
+
+%
+\section{目的}
+\begin{frame}{目的}
+箇条書き
+\begin{itemize}
+\item 目的
+  \begin{itemize}
+  \item 目的
+  \end{itemize}
+\end{itemize}
+
+\vskip 2em
+\begin{enumerate}
+\item 目的
+\item 目的
+\end{enumerate}
+
+\vskip 2em
+\begin{description}[目的目的目的]
+\item [目的] 目的
+\item [目的目的目的] 目的
+\item [目的目的] 目的
+\end{description}
+
+\note{
+「show notes on second screen」 で note を置く位置を指定
+
+pdfpc --duration=5 -n right presen.pdf
+}
+\end{frame}
+
+
+%
+\begin{frame}{Text}
+\begin{itemize}
+\item \textrm{textrm}
+\item \textsf{textsf}
+\item \texttt{texttt}
+\end{itemize}
+
+\vskip 2em
+\begin{itemize}
+\item {\color{myColorI}myColorI}
+\item {\color{myColorII}myColorII}
+\item {\color{myColorIII}myColorIII}
+\item {\color{myColorIV}myColorIV}
+\item {\color{myColorI!50}\rule{4zw}{1zh} myColorI!50}
+\item {\color{myColorIII!50!myColorIV}\rule{4zw}{1zh} myColorIII!50!myColorIV}
+\item {\color[gray]{0.7}\rule{4zw}{1zh} gray 0.7}
+\end{itemize}
+
+\note{
+}
+\end{frame}
+
+
+%
+\begin{frame}{図}
+\vfill\hskip 3em
+\includegraphics[width=0.7\linewidth]{tikz/pthread/fig.pdf}
+
+\vfill\hskip 3em
+\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0] (fig) at (0,0) {
+    \includegraphics[width=0.7\linewidth]{tikz/pthread/fig.pdf}};
+  \begin{scope}[x={(fig.south east)},y={(fig.north west)}]
+    % \draw[help lines,xstep=.1,ystep=.1] (0,0) grid (1.0001,1.0001);
+    \draw[very thick, myColorII] (0.86,0.7) circle[x radius=0.12, y radius=0.08];
+    \draw[-latex, thick, myColorII] (0.90,0.10) -- (0.80, 0.25);
+    \node at (0.95, 0.30) {Text};
+  \end{scope}
+\end{tikzpicture}
+\vfill
+\end{frame}
+
+
+%
+\begin{frame}{textblock}
+\begin{itemize}
+\item コンパイル
+\item リンク
+\end{itemize}
+\begin{textblock*}{8em}(80pt, -15pt)
+  text text text text text text text text text
+\end{textblock*}
+
+\vskip 3em
+\fbox{\begin{tabular}{l}
+  text text text text text \\ text text text
+\end{tabular}}
+
+\vskip 3em
+\fbox{
+\begin{minipage}[b]{0.7\linewidth}
+text text text text text text text text text text text text text text text text
+\end{minipage}
+}
+
+\end{frame}
+
+
+%
+\begin{frame}{code}
+\begin{center}
+  \includegraphics[scale=1.0]{code/implements/code.pdf}
+\end{center}
+\end{frame}
+
+
+%
+\begin{frame}{動作}
+  \includegraphics[scale=0.8]{sequence/fig.pdf}
+\end{frame}
+
+
+%
+\begin{frame}{段組}
+\begin{columns}[T,totalwidth=\linewidth]   
+\begin{column}{0.49\linewidth}
+  \includegraphics[width=1.0\linewidth]{fig/ksm.pdf}
+\end{column}
+\begin{column}{0.49\linewidth}
+  text text text text text text text text text text text text text text text text
+\end{column}
+\end{columns}
+\end{frame}
+
+
+%
+\begin{frame}{}\end{frame}
+
+\end{document}

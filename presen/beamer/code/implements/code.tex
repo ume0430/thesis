@@ -1,0 +1,30 @@
+\documentclass[dvipdfmx,varwidth]{standalone}
+\usepackage{minijs}
+\usepackage{minted}
+
+\begin{document}
+
+\fontsize{8}{7}\selectfont
+\begin{minipage}[t]{0.70\linewidth}
+\begin{minted}[frame=lines]{java}
+public interface InterfaceA {
+    void methodA();
+}
+
+public interface InterfaceB {
+    void methodB();
+}
+
+public class MyClass implements InterfaceA, InterfaceB {
+    public void methodA() {
+        ...  // 実装
+    }
+
+    public void methodB() {
+        ...  // 実装
+    }
+}
+\end{minted}
+\end{minipage}
+
+\end{document}

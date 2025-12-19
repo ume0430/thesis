@@ -1,0 +1,121 @@
+\RequirePackage[l2tabu, orthodox]{nag}
+
+\documentclass[dvipdfmx,a4paper,10pt,twocolumn]{jlreq}
+\usepackage[top=22mm,bottom=25mm,left=17mm,right=17mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+
+\jlreqsetup{
+  itemization_beforeafter_space=0pt,
+  caption_font={\rmfamily\mcfamily},
+  caption_label_font={\sffamily\gtfamily}
+}
+
+\makeatletter
+\ModifyHeading{section}{font={\jlreq@keepbaselineskip{\sffamily\gtfamily\bfseries}},lines=1.4}
+\ModifyHeading{subsection}{font={\jlreq@keepbaselineskip{\sffamily\gtfamily\bfseries}},lines=1.4}
+\ModifyHeading{subsubsection}{font={\jlreq@keepbaselineskip{\sffamily\gtfamily\bfseries}},lines=1.4,before_lines=0}
+\makeatother
+
+\setlength{\columnsep}{1.8zw}
+
+\renewcommand{\textfraction}{0.0}
+\renewcommand{\topfraction}{1.0}
+\renewcommand{\bottomfraction}{1.0}
+\renewcommand{\floatpagefraction}{1.0}
+\setcounter{topnumber}{8}
+\setcounter{bottomnumber}{8}
+\setcounter{totalnumber}{8}
+
+\renewcommand\labelenumi{(\theenumi)~}
+
+\setlength{\doublerulesep}{1pt}
+
+\pagestyle{empty}
+
+
+\begin{document}
+\setlength{\baselineskip}{18.9pt}
+
+\twocolumn[
+令和○年度 特別研究報告書要旨
+%令和○年度 修士論文要旨
+%令和○年度 修士中間報告要旨
+
+\centering
+{\Large\sffamily\gtfamily\bfseries
+特別研究報告書要旨/修士論文要旨/修士中間報告要旨\\
+テンプレート
+}
+
+Y000000 ~~~ 龍谷 太郎 \\
+指導教員： 三好 力 教授，芝 公仁 助教
+
+\vspace*{4ex}
+]
+
+
+\section{はじめに}
+
+近年，複数のスレッドを使用して動作するアプリケーションが増加している．
+しかし，一般的なシステムでマルチスレッドのプロセスを実行しても単一の計
+算機上でしかそのプロセスを動作させることができない．本研究の目的は，プ
+ロセスを複数の計算機で共有し，プロセスが持つスレッドを分散実行させるプ
+ロセス共有機構を実現することである．これにより，計算機の資源を有効利用
+することが可能となる
+
+\cite{Huang2017ASO, 1130000796122501248}
+
+
+\section{システム構成}
+
+現在，研究を行っているプロセスを共有し実行する機構は，プロセスのアドレ
+ス空間を制御するメモリ制御部と，システムコールを適切な計算機に転送する
+システムコール制御部をもつ．今回はメモリ制御部について述べる．メモリ制
+御部の構成を図~\ref{fig:structure}に示す.また，プロセスを共有しているネッ
+トワーク上の計算機を，これより本稿ではノードと呼称する．
+
+
+
+\section{ページ内容の取得における競合の問題}
+
+単一のページに複数の計算機の書き込みのメモリアクセスが集中した場合，ノー
+ドがページに書き込みを行う前にページ内容を他のノードに送信してしまう問
+題が発生する．ページ内容を取得した直後に，他ノードからページ内容の要求
+を受け取ると，処理内容をページ内のメモリに書き込む前にページ内容を送信
+してしまう事がある．するとページフォールトが解消されず，再度ページ内容
+を要求し，先ほどと同様のことが他ノードにおいても発生することになり，ネッ
+トワークのノード上においてページ内容の取得に関する競合状態に陥る．これ
+は書き込みが頻繁に行われるプロセスを分散，実行するにあたり，本機構のス
+ループットを大きく低下させる要因となっている．この問題を解決し処理を効
+率化するために，複数のノードから共有されるプロセスにおけるページの取得
+競合回避手法の検討を行う．本稿における効率化とは，平時の処理においての
+負荷が軽く，スループットの低下を抑えられる手法のことを指す．
+
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig/ksm.pdf}
+ \caption{システム構成} \label{fig:structure}
+\end{figure}
+
+
+\section{おわりに}
+
+本稿では，共有するプロセスのアドレス空間を管理するメモリ管理手法と効率
+化の手法について述べた．本機構により，単一のページに対して書き込みが集
+中するプロセスにおいても，スループットやパフォーマンスの低下を抑えるこ
+とができると考えられる．
+
+
+\vskip 1zh
+{\small
+\def\：{：}
+\bibliographystyle{ipsjunsrt}
+\bibliography{abst}
+
+% 発表履歴
+%\renewcommand{\refname}{発表履歴}
+}
+
+\end{document}

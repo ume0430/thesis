@@ -1,0 +1,158 @@
+\RequirePackage[l2tabu, orthodox]{nag}
+
+\documentclass[dvipdfmx,a4paper,12pt]{jlreq}
+\usepackage[top=22mm,bottom=25mm,left=17mm,right=17mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+
+\jlreqsetup{
+  itemization_beforeafter_space=0pt,
+  caption_font={\rmfamily\mcfamily},
+  caption_label_font={\sffamily\gtfamily}
+}
+
+\ModifyHeading{section}{lines=1.4}
+\ModifyHeading{subsection}{lines=1.4}
+\ModifyHeading{subsubsection}{lines=1.4,before_lines=0}
+
+\renewcommand{\textfraction}{0.0}
+\renewcommand{\topfraction}{1.0}
+\renewcommand{\bottomfraction}{1.0}
+\renewcommand{\floatpagefraction}{1.0}
+\setcounter{topnumber}{8}
+\setcounter{bottomnumber}{8}
+\setcounter{totalnumber}{8}
+
+\renewcommand\labelenumi{(\theenumi)~}
+\newcommand{\br}[1]{(\,#1\,)}
+
+\setlength{\doublerulesep}{1pt}
+
+
+\begin{document}
+\setlength{\baselineskip}{24pt}
+
+\begin{titlepage}
+  \Large\noindent
+  令和〇年度 特別研究報告書
+  %令和〇年度 修士論文
+
+  \centering
+  \vfill
+  {
+    \setlength{\fboxsep}{20pt}
+    \setlength{\fboxrule}{.7pt}
+    \fbox{\begin{minipage}{.9\linewidth}
+        \centering\LARGE\sffamily\gtfamily\bfseries
+        特別研究報告書\\
+        タイトル
+      \end{minipage}}
+  }
+
+  \vfill\vfill
+  \begin{tabular}{lll}
+    \multicolumn{3}{l}{龍谷大学~~先端理工学部~~知能情報メディア課程}\\
+    % \multicolumn{3}{l}{龍谷大学大学院 理工学研究科 修士課程 情報メディア学専攻}\\
+    &&\\
+    学籍番号&：& Y000000 \\
+    氏名   &：& 龍谷 太郎 \\
+    &&\\
+    指導教員&：& 三好 力 教授，芝 公仁 助教\\
+    &&\\
+  \end{tabular}
+\end{titlepage}
+
+
+\thispagestyle{empty}
+\begin{center}
+\Large\sffamily\gtfamily\bfseries 内容梗概
+\end{center}
+
+内容梗概本文
+
+
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{はじめに}
+このスタイルで日本語文字を埋めた場合，1ページあたり約1200文字です．
+
+以下，本論文では，\ref{sec:relatedwork}章で...，\ref{sec:structure}章
+で...，章で...，を述べる．また，\ref{sec:evaluation}章で評価を行い，提
+案システムの有用性を示す．
+
+
+
+\newpage
+\section{関連研究} \label{sec:relatedwork}
+
+参考文献の bib データは，電子図書館や Digital Library から取得できる．
+
+が提案されている\cite{Huang2017ASO, 1291820, 1130000796122501248}．
+
+
+
+\newpage
+\section{の構成} \label{sec:structure}
+
+図??に示すように，提案システムは入力データを以下の手順で解析する．
+
+\begin{enumerate}
+\item A
+\item B
+\item C
+\end{enumerate}
+
+\br{2} では，得られた識別子を
+
+\newpage
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.5\textwidth]{fig/ksm.pdf}
+  \caption{システム構成} \label{fig:structure}
+\end{figure}
+
+メモリ制御部の構成を図~\ref{fig:structure}に示す.
+
+
+\newpage
+\section{の処理} \label{sec:}
+
+
+\newpage
+\section{評価} \label{sec:evaluation}
+ 
+\subsection{のオーバヘッド}
+
+\subsection{基本性能}
+
+\subsection{実環境への適用}
+
+
+\newpage
+\section{おわりに}
+
+
+\newpage
+\section*{謝辞}
+\addcontentsline{toc}{section}{謝辞}
+謝辞本文
+
+
+\vskip 2zh
+\addcontentsline{toc}{section}{参考文献}
+{\small
+\def\：{：}
+\bibliographystyle{ipsjunsrt}
+\bibliography{thesis.bib}                   % 参考文献を記述したファイルを指定
+}
+
+\end{document}

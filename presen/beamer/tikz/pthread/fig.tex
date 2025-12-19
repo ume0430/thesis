@@ -1,0 +1,55 @@
+\documentclass[dvipdfmx,11pt,tikz]{standalone}
+\usepackage{minijs}
+
+\begin{document}
+\begin{tikzpicture}
+ [x=1pt, y=1pt,
+ line/.style={very thick},
+ dline/.style={thick, dotted},
+ font=\ttfamily
+ ]
+
+
+\coordinate(O) at (0, 90);
+\path (O) -- ++(25, 0) coordinate (X1);
+\path (X1) -- ++(150, 0) coordinate (X2);
+\path (X2) -- ++(150, 0) coordinate (X3);
+\path (X3) -- ++(25, 0) coordinate (X4);
+
+\node [font=\rmfamily, left=4] at (O) {main};
+\draw [line, |-latex] (O) -- (X1 |- O);
+\draw [line, -latex] (X1 |- O) -- node [below] {func()} (X2 |- O);
+\draw [line, -latex] (X2 |- O) -- node [below] {func()} (X3 |- O);
+\draw [line, -|] (X3 |- O) -- (X4 |- O);
+
+
+\coordinate(O) at (0, 0);
+\path (O) -- ++(25, 0) coordinate (X1);
+\path (X1) -- ++(45, 0) coordinate (X2);
+\path (X2) -- ++(40, 0) coordinate (X3);
+\path (X3) -- ++(60, 0) coordinate (X4);
+\path (X4) -- ++(40, 0) coordinate (X5);
+\path (X5) -- ++(10, 0) coordinate (X6);
+\path (X6) -- ++(20, 0) coordinate (X7);
+\path (O) -- ++(0, 20) coordinate (Y1);
+\path (Y1) -- ++(0, 20) coordinate (Y2);
+
+\node [font=\rmfamily, left=4] at (O) {main};
+\draw [line, |-latex] (O) -- (X1 |- O) node [left=0, below] {create};
+\draw [dline] (X1 |- O) -- (X1 |- Y1);
+\draw [line, -latex] (X1 |- O) -- (X2 |- O) node [below] {create};
+\draw [dline] (X2 |- O) -- (X2 |- Y2);
+\draw [line, -latex] (X2 |- O) -- (X3 |- O) node [below] {join};
+\draw [line, -latex] (X4 |- O) -- (X5 |- O) node [below] {join};
+\draw [line, -|] (X6 |- O) -- (X7 |- O);
+
+\node [font=\rmfamily, left=4] at (Y1) {sub1};
+\draw [line, |-|] (X1 |- Y1) -- node [above] {func()} (X4 |- Y1) node [below] {exit};
+\draw [dline] (X4 |- Y1) -- (X4 |- O);
+
+\node [font=\rmfamily, left=4] at (Y2) {sub2};
+\draw [line, |-|] (X2 |- Y2) -- node [above] {func()} (X6 |- Y2) node [below] {exit};
+\draw [dline] (X6 |- Y2) -- (X6 |- O);
+
+\end{tikzpicture}
+\end{document}

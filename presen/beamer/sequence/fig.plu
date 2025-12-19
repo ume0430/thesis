@@ -1,0 +1,42 @@
+@startuml
+
+skinparam style strictuml
+skinparam sequenceMessageAlign direction
+
+skinparam note {
+  BackgroundColor White
+  BorderColor #1c305c
+  FontColor #1c305c
+}
+
+
+box #white
+'participant "<color white>Model2</color>" as Model #cca3c5
+'participant Allocator #a3b0cc
+participant "<color white>Model</color>" as Model #5c1c30
+participant "<color white>Allocator</color>"  as Allocator #1c305c
+end box
+
+box #white
+'participant ゲスト計算機1 as Guest1 #ccbfa3
+participant "<color white>ゲスト計算機1</color>" as Guest1 #5c471c
+end box
+
+box #white
+'participant ゲスト計算機2 as Guest2 #ccbfa3
+participant "<color white>ゲスト計算機2</color>" as Guest2 #5c471c
+end box
+
+
+Allocator <<- Guest1: メモリ使用状況
+Allocator <<- Guest2: メモリ使用状況
+
+loop 最適化
+    Model -> Allocator: メモリ割り当て量
+    Allocator -> Guest1: メモリ割り当て
+    Allocator -> Guest2: メモリ割り当て
+    rnote over Allocator: メモリ利用効率収集
+    Model <- Allocator: メモリ利用効率
+end
+
+@enduml
